@@ -1,5 +1,5 @@
 <template>
-  <header class="padding py-4 flex w-full flex-col" :class="$route.name === 'home' && 'absolute'">
+  <header class="padding z-10 flex w-full flex-col" :class="$route.name === 'home' && 'absolute'">
     <noscript class="bg-red-600 text-white text-sm py-1 px-2 w-full rounded-4px mb-2">This site works better with
       Javascript enabled</noscript>
     <div class="flex items-center justify-between">

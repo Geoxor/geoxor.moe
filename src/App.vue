@@ -39,7 +39,7 @@ html,
 
 /* Style aliases */
 .padding {
-  @apply xl: px-10/100 md:px-5/100 px-4/100;
+  @apply xl:p-6 md:p-5 p-4;
 }
 
 .scrollable {
