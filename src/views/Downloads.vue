@@ -24,7 +24,7 @@
     </div>
 
     <div v-if="activeRoute == 'covers'" class="covers grid gap-2 grid-cols-2 md:grid-cols-5">
-      <Cover v-for="cover of covers" :cover="cover" />
+      <Cover v-for="cover of sortedCovers" :cover="cover" />
     </div>
   </div>
 </template>
@@ -44,6 +44,20 @@ const route = useRoute();
 const activeRoute = computed(() => route.params.category);
 const covers = Object.values(import.meta.globEager("../assets/covers/*.json")) as ICover[];
 const songs = Object.values(import.meta.globEager("../assets/songs/*.json")) as ISong[];
+
+const coverDates = computed(() => {
+  const dates = new Map<string, number>();
+  for (const song of songs) {
+    const time = new Date(song.date).getTime();
+    const current = dates.get(song.cover);
+    if (current === undefined || time < current) dates.set(song.cover, time);
+  }
+  return dates;
+});
+
+const sortedCovers = computed(() =>
+  [...covers].sort((a, b) => (coverDates.value.get(b.name) ?? 0) - (coverDates.value.get(a.name) ?? 0))
+);
 
 const songToString = (song: ISong): string =>
   [song.title, song.type, song.cover, song.artists.join(" "), song.is_remix ? "remix" : undefined].join(" ").toLowerCase();
