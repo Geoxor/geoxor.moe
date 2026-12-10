@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "vite",
     "generate": "set TS_NODE_COMPILER_OPTIONS={\"module\":\"commonjs\"} && ts-node ./src/songGenerator.ts && set TS_NODE_COMPILER_OPTIONS=",
-    "build": "vite-ssg build",
+    "build": "yarn thumbs && vite-ssg build",
+    "thumbs": "node scripts/make-thumbs.mjs",
     "build:docker": "docker build -t geoxor.moe .",
     "publish": "git add dist && git commit -m \"auto deploy\" && git subtree push --prefix dist origin gh-pages",
     "serve": "vite preview",
@@ -30,5 +31,8 @@
     "vue-router": "^4.2.1",
     "vue-tsc": "^0.3.0",
     "windicss": "^3.2.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
